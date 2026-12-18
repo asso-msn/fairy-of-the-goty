@@ -126,6 +126,7 @@ with timed("Loading games from file"):
     votes.archive_legacy_votes(config.year)
     games_by_year = {config.year: load_games(config.year)}
     games_by_name = games_by_year[config.year]
+    votes.delete_excluded(games_by_name)
 
 
 @front.route("/")

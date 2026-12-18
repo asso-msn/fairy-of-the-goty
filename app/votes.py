@@ -59,6 +59,19 @@ def save(votes):
         yaml.dump([vote.model_dump() for vote in votes], f)
 
 
+def delete_excluded(games_by_name):
+    current_votes = load()
+    kept_votes = [
+        vote for vote in current_votes if vote.game_name in games_by_name
+    ]
+    if len(kept_votes) == len(current_votes):
+        return
+    for vote in current_votes:
+        if vote.game_name not in games_by_name:
+            print("Deleting vote for excluded game", vote)
+    save(kept_votes)
+
+
 def get_genre(game: Game):
     for genre in game.genres:
         if genre in config.votes_per_genre_per_user.keys():
